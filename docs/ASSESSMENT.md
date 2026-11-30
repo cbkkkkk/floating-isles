@@ -14,7 +14,7 @@
 |---|---|---|---|
 | A1 | 前端把后端地址与 publishableKey 硬编码在 `index.html` 里 | 源码一旦公开，端点与密钥形态的字符串随之公开；服务端虽做 Origin 校验，但 Origin 头在非浏览器场景可伪造 | **已确认**。公开版已移除；主线代码仍然存在 |
 | A2 | 受信任的 island 使用 `allow-scripts allow-same-origin`，且用户上传的 HTML 走 `blob:` URL（继承父源） | 沙箱可被 iframe 内脚本逃逸，直接读写父页面 DOM / localStorage。现有注释只防「别人的岛」，没防「自己上传但内容不可信」 | **实测确认**：无头 Chromium 控制台打印 `An iframe which has both allow-scripts and allow-same-origin ... can escape its sandboxing.`（2026-11-12，内置岛 iframe） |
-| A3 | 同站点 iframe 与主文档共享渲染进程 | 一段 `while(true)` 冻结整个标签页，父页面的超时看门狗一起停摆，前端无自救手段 | **已确认**（架构约束，非 bug） |
+| A3 | 同站点 iframe 与主文档共享渲染进程 | 一段 `while(true)` 冻结整个标签页，父页面的超时看门狗一起停摆，前端无兜底手段 | **已确认**（架构约束，非 bug） |
 | A4 | 参考 schema 把全部函数 `GRANT EXECUTE ... TO anon`，无限流、无配额 | 任何人可反复调用写接口，刷留言、刷计数、耗尽服务额度、塞满数据库 | **已确认** |
 | A5 | `fi_island_add` 允许匿名上传任意 HTML 全文并入库 | 存储型 XSS / 钓鱼页 / 外带请求；没有内容审核、没有举报、没有封禁 | **已确认** |
 | A6 | 没有 CSP 响应头、没有 SRI、没有错误上报 | 一旦注入成功没有第二道防线，出问题也发现不了 | **已确认** |

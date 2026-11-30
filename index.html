@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>浮空岛 · 云海大世界</title>
 <!-- 版本号三处必须同步：<meta fi-version> / FI_VERSION / VERSIONS.md -->
-<meta name="fi-version" content="open-0.1.0">
+<meta name="fi-version" content="open-0.1.1">
 <style>
   /* 静态设计 token。天空/雾/岛缘等随时辰变化的变量仍由 paintSky() 运行时注入，
      优先级更高，二者不冲突。墨青玉金 + 宋体。 */
@@ -1102,7 +1102,7 @@ function loadSoc() {
   try { o = JSON.parse(raw); } catch (e) { o = null; }
   if (!o || typeof o !== 'object') {
     /* 原文坏了先留一份底再重置 —— 否则下一次 saveSoc 的全量覆盖
-       会把唯一一份数据彻底抹掉，那就真没救了 */
+       会把唯一一份数据彻底抹掉，数据将不可恢复 */
     try { localStorage.setItem(SOC_KEY + '.bak', raw); } catch (e) {}
     SOC = {};
     return;
@@ -3321,7 +3321,7 @@ var POSTFX = (function () {
    - 只有焦点槽挂 iframe，其余槽保持体素形态（不占 DOM，静止仍 0 style/s）
    - 坐标仍随相机朝向取景；点「随机导屿」整批换掉，不是固定世界
    ============================================================ */
-var FI_VERSION = 'open-0.1.0';  // 每改一次必 +1；同步 meta[name=fi-version] 与 VERSIONS.md
+var FI_VERSION = 'open-0.1.1';  // 每改一次必 +1；同步 meta[name=fi-version] 与 VERSIONS.md
 var ISLE_COUNT = 11;       // 同屏岛总数（含焦点）；改这一个数字即可调疏密
 var MAX_VISIBLE = 15;      // 池子再多也不超过这个数
 var FOCUS_ID = null;       // 当前焦点岛；null = 我的岛，没有就用内置示例岛
